@@ -1,7 +1,8 @@
-import { db } from "./db";
-import { cars } from "./schema";
+import { sql } from "drizzle-orm";
+import { db, ensureSchema } from "./db";
+import { cars, type NewCar } from "./schema";
 
-const CARS_DATA = [
+const CARS_DATA: NewCar[] = [
   {
     name: 'Toyota',
     model: 'Ractis',
@@ -11,6 +12,7 @@ const CARS_DATA = [
     year: '2022',
     transmission: 'Automático',
     mileage: '45.000 km',
+    fuel: 'Gasolina',
     isPopular: true,
   },
   {
@@ -22,6 +24,7 @@ const CARS_DATA = [
     year: '2023',
     transmission: 'Automático',
     mileage: '25.000 km',
+    fuel: 'Gasolina',
     isPopular: true,
   },
   {
@@ -33,6 +36,7 @@ const CARS_DATA = [
     year: '2023',
     transmission: 'Manual',
     mileage: '15.000 km',
+    fuel: 'Diesel',
     isPopular: false,
   },
   {
@@ -44,6 +48,7 @@ const CARS_DATA = [
     year: '2021',
     transmission: 'Automático',
     mileage: '60.000 km',
+    fuel: 'Gasolina',
     isPopular: false,
   },
   {
@@ -55,6 +60,7 @@ const CARS_DATA = [
     year: '2022',
     transmission: 'Automático',
     mileage: '35.000 km',
+    fuel: 'Diesel',
     isPopular: false,
   },
   {
@@ -66,16 +72,24 @@ const CARS_DATA = [
     year: '2023',
     transmission: 'Automático',
     mileage: '10.000 km',
+    fuel: 'Híbrido',
     isPopular: false,
   },
 ];
 
 async function seed() {
-  console.log("Seeding database...");
-  for (const car of CARS_DATA) {
-    await db.insert(cars).values(car);
+  await ensureSchema();
+
+  // Não duplica: só insere os carros de exemplo se a tabela estiver vazia
+  const [{ count }] = await db.select({ count: sql<number>`count(*)` }).from(cars);
+  if (count > 0) {
+    console.log(`A base de dados já tem ${count} carros. Nada a fazer.`);
+    process.exit(0);
   }
-  console.log("Seeding finished!");
+
+  console.log("A inserir carros de exemplo...");
+  await db.insert(cars).values(CARS_DATA);
+  console.log(`${CARS_DATA.length} carros inseridos!`);
   process.exit(0);
 }
 

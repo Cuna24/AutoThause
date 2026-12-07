@@ -1,43 +1,8 @@
-import { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MessageCircle } from 'lucide-react';
+import LeadForm from './LeadForm';
+import { CONTACT, whatsappLink } from '@/lib/api';
 
 export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (!response.ok) throw new Error("Falha ao enviar mensagem");
-
-      import("sonner").then(({ toast }) => {
-        toast.success("Mensagem enviada com sucesso! Entraremos em contacto em breve.");
-      });
-
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    } catch (error) {
-      console.error('Error submitting lead:', error);
-      import("sonner").then(({ toast }) => {
-        toast.error("Erro ao enviar mensagem. Por favor, tente novamente.");
-      });
-    }
-  };
-
   return (
     <section id="contacto" className="relative py-20 md:py-32 bg-[#060d1f] overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-10" />
@@ -70,8 +35,16 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-[#e0e8f5] font-bold mb-1">Telefone</h4>
-                  <p className="text-[#a0aec0]">+258 21 123 456</p>
+                  <p className="text-[#a0aec0]">{CONTACT.phoneDisplay}</p>
                   <p className="text-[#a0aec0] text-sm">Seg-Sex: 08:00 - 18:00</p>
+                  <a
+                    href={whatsappLink('Olá! Gostaria de mais informações.')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-sm bg-[#25D366] text-[#060d1f] font-bold text-sm hover:brightness-110 transition"
+                  >
+                    <MessageCircle size={16} /> Falar no WhatsApp
+                  </a>
                 </div>
               </div>
 
@@ -81,19 +54,8 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h4 className="text-[#e0e8f5] font-bold mb-1">Email</h4>
-                  <p className="text-[#a0aec0]">info@thause.co.mz</p>
+                  <a href={`mailto:${CONTACT.email}`} className="text-[#a0aec0] hover:text-[#00c8ff] break-all">{CONTACT.email}</a>
                   <p className="text-[#a0aec0] text-sm">Resposta em até 2 horas</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4 p-6 bg-[#0f1a35] rounded-sm border-l-4 border-[#3d5afe] hover:shadow-lg transition-all">
-                <div className="w-12 h-12 rounded-sm bg-[#3d5afe]/20 border border-[#3d5afe] flex items-center justify-center flex-shrink-0">
-                  <MapPin size={24} className="text-[#3d5afe]" />
-                </div>
-                <div>
-                  <h4 className="text-[#e0e8f5] font-bold mb-1">Localização</h4>
-                  <p className="text-[#a0aec0]">Av. Samora Machel, 1234</p>
-                  <p className="text-[#a0aec0] text-sm">Maputo, Moçambique</p>
                 </div>
               </div>
             </div>
@@ -101,62 +63,7 @@ export default function ContactSection() {
 
           {/* Form */}
           <div className="p-8 bg-[#0f1a35] rounded-sm neon-border">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block text-[#e0e8f5] font-semibold mb-2">Nome</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-[#060d1f] border border-[#0066ff]/30 rounded-sm text-[#e0e8f5] focus:border-[#0066ff] focus:outline-none transition-colors"
-                  placeholder="Seu nome"
-                />
-              </div>
-              <div>
-                <label className="block text-[#e0e8f5] font-semibold mb-2">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 bg-[#060d1f] border border-[#0066ff]/30 rounded-sm text-[#e0e8f5] focus:border-[#0066ff] focus:outline-none transition-colors"
-                  placeholder="seu@email.com"
-                />
-              </div>
-              <div>
-                <label className="block text-[#e0e8f5] font-semibold mb-2">Telefone</label>
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#060d1f] border border-[#0066ff]/30 rounded-sm text-[#e0e8f5] focus:border-[#0066ff] focus:outline-none transition-colors"
-                  placeholder="+258 21 123 456"
-                />
-              </div>
-              <div>
-                <label className="block text-[#e0e8f5] font-semibold mb-2">Mensagem</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 bg-[#060d1f] border border-[#0066ff]/30 rounded-sm text-[#e0e8f5] focus:border-[#0066ff] focus:outline-none transition-colors resize-none"
-                  placeholder="Sua mensagem..."
-                />
-              </div>
-              <button
-                type="submit"
-                className="w-full neon-button py-3 rounded-sm font-bold flex items-center justify-center gap-2 hover:scale-105 transition-transform"
-              >
-                <Send size={20} />
-                Enviar Mensagem
-              </button>
-            </form>
+            <LeadForm />
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import CatalogSection from '@/components/CatalogSection';
@@ -18,6 +18,15 @@ export default function Home() {
     setShowCarAnimation(true);
   }, []);
 
+  // Ao vir de outra página com /#catalogo, /#contacto, etc., faz scroll até à secção
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const timer = setTimeout(() => {
+      document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+    return () => clearTimeout(timer);
+  }, []);
+
   const handleAnimationComplete = useCallback(() => {
     setShowCarAnimation(false);
   }, []);
@@ -30,7 +39,7 @@ export default function Home() {
       />
       <Header />
       <HeroSection onHeroClick={handleCarSelect} />
-      <CatalogSection onCarSelect={handleCarSelect} onCarBuy={handleCarBuy} />
+      <CatalogSection onCarBuy={handleCarBuy} />
       <AboutSection />
       <ContactSection />
       <Footer />

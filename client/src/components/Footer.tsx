@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Facebook, Instagram, Twitter } from 'lucide-react';
+import { Mail, Phone, Facebook, Instagram, Twitter } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -22,9 +22,9 @@ export default function Footer() {
           <div>
             <h4 className="text-[#0066ff] font-bold mb-4 uppercase tracking-wider">Navegação</h4>
             <ul className="space-y-2 text-sm text-[#a0aec0]">
-              <li><a href="#catalogo" className="hover:text-[#0066ff] transition-colors">Catálogo</a></li>
-              <li><a href="#sobre" className="hover:text-[#0066ff] transition-colors">Sobre Nós</a></li>
-              <li><a href="#contacto" className="hover:text-[#0066ff] transition-colors">Contacto</a></li>
+              <li><a href="/#catalogo" className="hover:text-[#0066ff] transition-colors">Catálogo</a></li>
+              <li><a href="/#sobre" className="hover:text-[#0066ff] transition-colors">Sobre Nós</a></li>
+              <li><a href="/#contacto" className="hover:text-[#0066ff] transition-colors">Contacto</a></li>
               <li><a href="#" className="hover:text-[#0066ff] transition-colors">Política de Privacidade</a></li>
             </ul>
           </div>
@@ -35,15 +35,11 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-[#a0aec0]">
               <li className="flex items-center gap-2">
                 <Phone size={16} className="text-[#00c8ff]" />
-                <span>+258 21 123 456</span>
+                <span>+258 82 579 5422</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail size={16} className="text-[#00c8ff]" />
-                <span>info@thause.co.mz</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin size={16} className="text-[#00c8ff] mt-1" />
-                <span>Av. Samora Machel, Maputo</span>
+                <a href="mailto:thause2001@gmail.com" className="hover:text-[#00c8ff]">thause2001@gmail.com</a>
               </li>
             </ul>
           </div>
